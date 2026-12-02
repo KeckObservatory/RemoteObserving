@@ -271,6 +271,7 @@ class SSHTunnel(object):
             cmd = [ssh_command, '-J', f"{username}@{proxy_jump}", f"{username}@{server}", '-L', forwarding, '-N', '-T', '-x']
         cmd.append('-oStrictHostKeyChecking=no')
         cmd.append('-oCompression=yes')
+        cmd.append('-oPasswordAuthentication=no')
 
         if self.ssh_additional_kex is not None:
             cmd.append('-oKexAlgorithms=' + self.ssh_additional_kex)
@@ -360,6 +361,7 @@ class SSHProxy(object):
         cmd = [ssh_command, server, '-l', username, '-N', '-T', '-x', '-D', f"{local_port}"]
         cmd.append('-oStrictHostKeyChecking=no')
         cmd.append('-oCompression=yes')
+        cmd.append('-oPasswordAuthentication=no')
 
         if self.ssh_additional_kex is not None:
             cmd.append('-oKexAlgorithms=' + self.ssh_additional_kex)
@@ -1046,6 +1048,7 @@ class KeckVncLauncher(object):
             command.append('-oPubkeyAcceptedKeyTypes=' + self.ssh_additional_keytypes)
 
         command.append('-oStrictHostKeyChecking=no')
+        command.append('-oPasswordAuthentication=no')
         command.append(cmd)
         self.log.debug('ssh command: ' + ' '.join(command))
 
